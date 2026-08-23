@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food House</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff8f0;
+            color: #333;
+        }
+
+        /* Navbar */
+        header {
+            background-color: white;
+            padding: 20px 8%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #ff5722;
+            font-size: 25px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            color: #ff5722;
+        }
+
+        /* Login and Sign In buttons */
+        .buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .login-btn {
+            padding: 10px 20px;
+            border: 2px solid #ff5722;
+            border-radius: 20px;
+            color: #ff5722;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .signin-btn {
+            padding: 10px 20px;
+            background-color: #ff5722;
+            border-radius: 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .login-btn:hover {
+            background-color: #ff5722;
+            color: white;
+        }
+
+        .signin-btn:hover {
+            background-color: #e64a19;
+        }
+
+        /* Home */
+        .home {
+            width: 85%;
+            margin: 70px auto;
+
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .home-text {
+            width: 50%;
+        }
+
+        .home-text h1 {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .home-text span {
+            color: #ff5722;
+        }
+
+        .home-text p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .order-btn {
+            display: inline-block;
+            background-color: #ff5722;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Image */
+        .home-image {
+            width: 50%;
+        }
+
+        .home-image img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 25px;
+        }
+
+        /* Food Menu */
+        .menu {
+            background-color: white;
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .menu h2 {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .menu > p {
+            color: #777;
+            margin-bottom: 40px;
+        }
+
+        .food-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .food-card {
+            width: 280px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .food-card h3 {
+            margin: 15px 0 8px;
+        }
+
+        .food-card p {
+            color: #777;
+            line-height: 1.5;
+        }
+
+        .food-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .price {
+            color: #ff5722;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .order-small {
+            background-color: #ff5722;
+            color: white;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .home {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .home-text,
+            .home-image {
+                width: 100%;
+            }
+
+            .home-text h1 {
+                font-size: 38px;
+            }
+
+            .buttons {
+                margin-top: 10px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header>
+
+        <nav>
+
+            <h2 class="logo">
+                🍔 Food House
+            </h2>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="#">Home</a>
+                </li>
+
+                <li>
+                    <a href="#menu">Menu</a>
+                </li>
+
+                <li>
+                    <a href="#">About</a>
+                </li>
+
+                <li>
+                    <a href="#">Contact</a>
+                </li>
+
+            </ul>
+
+            <!-- Buttons -->
+            <div class="buttons">
+
+                <a href="login.html" class="login-btn">
+                    Log In
+                </a>
+
+                <a href="signin.html" class="signin-btn">
+                    Sign In
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Home -->
+    <section class="home">
+
+        <div class="home-text">
+
+            <h1>
+                Delicious Food
+                <br>
+                <span>For Everyone</span>
+            </h1>
+
+            <p>
+                Welcome to Food House.
+                We provide fresh, tasty and affordable food
+                for everyone.
+            </p>
+
+            <a href="#menu" class="order-btn">
+                Order Now
+            </a>
+
+        </div>
+
+
+        <div class="home-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38"
+                alt="Delicious Pizza">
+
+        </div>
+
+    </section>
+
+
+    <!-- Menu -->
+    <section class="menu" id="menu">
+
+        <h2>
+            Our Popular Food
+        </h2>
+
+        <p>
+            Choose your favorite food
+        </p>
+
+
+        <div class="food-container">
+
+            <!-- Burger -->
+            <div class="food-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd"
+                    alt="Burger">
+
+                <h3>
+                    Cheese Burger
+                </h3>
+
+                <p>
+                    Fresh beef burger with cheese
+                    and vegetables.
+                </p>
+
+                <div class="food-bottom">
+
+                    <span class="price">
+                        $5.99
+                    </span>
+
+                    <button class="order-small">
+                        Order
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Pizza -->
+            <div class="food-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002"
+                    alt="Pizza">
+
+                <h3>
+                    Cheese Pizza
+                </h3>
+
+                <p>
+                    Hot pizza with cheese and
+                    fresh toppings.
+                </p>
+
+                <div class="food-bottom">
+
+                    <span class="price">
+                        $8.99
+                    </span>
+
+                    <button class="order-small">
+                        Order
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Noodles -->
+            <div class="food-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1552611052-33e04de081de"
+                    alt="Noodles">
+
+                <h3>
+                    Fried Noodles
+                </h3>
+
+                <p>
+                    Delicious noodles with chicken
+                    and vegetables.
+                </p>
+
+                <div class="food-bottom">
+
+                    <span class="price">
+                        $4.99
+                    </span>
+
+                    <button class="order-small">
+                        Order
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 Food House
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
